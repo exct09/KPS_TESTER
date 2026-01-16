@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPS Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 32px;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #222;
+        }
+
+        .control-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            color: #888;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        select:hover {
+            border-color: #555;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        select option {
+            background: #000;
+        }
+
+        .main-display {
+            display: flex;
+            gap: 32px;
+            min-height: 380px;
+        }
+
+        .left-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .divider {
+            width: 1px;
+            background: #222;
+        }
+
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .display-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .display-label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .time-display {
+            font-size: 56px;
+            color: #fff;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .keypress-display {
+            font-size: 72px;
+            color: #fff;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .instruction {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .active-key {
+            color: #666;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .active-key span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .kps-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kps-result {
+            font-size: 64px;
+            color: #fff;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kps-unit {
+            color: #666;
+            font-size: 18px;
+            margin-left: 8px;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .reset-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-controls">
+            <div class="control-group">
+                <label for="keySelect">Key Selection</label>
+                <select id="keySelect">
+                    <option value="a">A</option>
+                    <option value="b">B</option>
+                    <option value="c">C</option>
+                    <option value="d">D</option>
+                    <option value="e">E</option>
+                    <option value="f">F</option>
+                    <option value="g">G</option>
+                    <option value="h">H</option>
+                    <option value="i">I</option>
+                    <option value="j">J</option>
+                    <option value="k">K</option>
+                    <option value="l">L</option>
+                    <option value="m">M</option>
+                    <option value="n">N</option>
+                    <option value="o">O</option>
+                    <option value="p">P</option>
+                    <option value="q">Q</option>
+                    <option value="r">R</option>
+                    <option value="s">S</option>
+                    <option value="t">T</option>
+                    <option value="u">U</option>
+                    <option value="v">V</option>
+                    <option value="w">W</option>
+                    <option value="x">X</option>
+                    <option value="y">Y</option>
+                    <option value="z">Z</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="timerSelect">Duration</label>
+                <select id="timerSelect">
+                    <option value="1">1 second</option>
+                    <option value="2">2 seconds</option>
+                    <option value="3">3 seconds</option>
+                    <option value="4">4 seconds</option>
+                    <option value="5" selected>5 seconds</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="main-display">
+            <div class="left-section">
+                <div class="display-box">
+                    <div class="display-label">Time Remaining</div>
+                    <div class="time-display" id="timeDisplay">5.00</div>
+                </div>
+
+                <div class="display-box" style="flex: 1;">
+                    <div class="display-label">Key Presses</div>
+                    <div class="keypress-display" id="keypressDisplay">0</div>
+                    <div class="active-key">Press <span id="keyLetter">A</span> to start</div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="right-section">
+                <div id="playSection">
+                    <div class="instruction">
+                        Select your key and duration above,<br>
+                        then press the selected key to begin
+                    </div>
+                </div>
+
+                <div class="result-section" id="resultSection">
+                    <div class="kps-label">Keys Per Second</div>
+                    <div>
+                        <span class="kps-result" id="kpsResult">0.00</span>
+                        <span class="kps-unit">KPS</span>
+                    </div>
+                    <button class="reset-btn" onclick="reset()">Reset Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        let timeLeft = 5;
+        let selectedTime = 5;
+        let selectedKey = 'a';
+        let isRunning = false;
+        let interval = null;
+        let startTime = null;
+
+        const timeDisplayEl = document.getElementById('timeDisplay');
+        const keypressDisplayEl = document.getElementById('keypressDisplay');
+        const resultSectionEl = document.getElementById('resultSection');
+        const playSectionEl = document.getElementById('playSection');
+        const kpsResultEl = document.getElementById('kpsResult');
+        const keyLetterEl = document.getElementById('keyLetter');
+        const keySelectEl = document.getElementById('keySelect');
+        const timerSelectEl = document.getElementById('timerSelect');
+
+        keySelectEl.addEventListener('change', (e) => {
+            if (!isRunning) {
+                selectedKey = e.target.value;
+                keyLetterEl.textContent = selectedKey.toUpperCase();
+            }
+        });
+
+        timerSelectEl.addEventListener('change', (e) => {
+            if (!isRunning) {
+                selectedTime = parseInt(e.target.value);
+                timeLeft = selectedTime;
+                timeDisplayEl.textContent = timeLeft.toFixed(2);
+            }
+        });
+
+        function startTest() {
+            if (isRunning) return;
+            
+            isRunning = true;
+            count = 0;
+            timeLeft = selectedTime;
+            startTime = Date.now();
+            keypressDisplayEl.textContent = count;
+            resultSectionEl.classList.remove('show');
+            playSectionEl.style.display = 'block';
+
+            interval = setInterval(() => {
+                const elapsed = (Date.now() - startTime) / 1000;
+                timeLeft = Math.max(0, selectedTime - elapsed);
+                timeDisplayEl.textContent = timeLeft.toFixed(2);
+
+                if (timeLeft <= 0) {
+                    endTest();
+                }
+            }, 10);
+        }
+
+        function endTest() {
+            clearInterval(interval);
+            isRunning = false;
+            
+            const actualTime = (Date.now() - startTime) / 1000;
+            const kps = count / actualTime;
+            
+            kpsResultEl.textContent = kps.toFixed(2);
+            
+            playSectionEl.style.display = 'none';
+            resultSectionEl.classList.add('show');
+        }
+
+        function reset() {
+            count = 0;
+            timeLeft = selectedTime;
+            isRunning = false;
+            clearInterval(interval);
+            
+            keypressDisplayEl.textContent = count;
+            timeDisplayEl.textContent = selectedTime.toFixed(2);
+            resultSectionEl.classList.remove('show');
+            playSectionEl.style.display = 'block';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === selectedKey) {
+                e.preventDefault();
+                
+                if (!isRunning) {
+                    startTest();
+                }
+                
+                if (isRunning) {
+                    count++;
+                    keypressDisplayEl.textContent = count;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
